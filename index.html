@@ -1,0 +1,2120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For My Bro — Arfa</title>
+
+<style>
+
+/* =========================
+   RESET
+========================= */
+
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:Georgia,"Times New Roman",serif;
+  background:#0d0f12;
+  color:#f1f1ee;
+  overflow-x:hidden;
+}
+
+button{
+  font-family:inherit;
+}
+
+
+/* =========================
+   VARIABLES
+========================= */
+
+:root{
+  --bg:#0d0f12;
+  --section:#111419;
+  --card:#171a1f;
+  --text:#f1f1ee;
+  --muted:#92979e;
+  --line:rgba(255,255,255,.08);
+  --accent:#aeb6bf;
+}
+
+
+/* =========================
+   OPENING
+========================= */
+
+.opening{
+  min-height:100vh;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  text-align:center;
+
+  padding:30px;
+
+  position:relative;
+  overflow:hidden;
+
+  background:
+    radial-gradient(
+      circle at 50% 35%,
+      rgba(174,182,191,.10),
+      transparent 32%
+    ),
+    radial-gradient(
+      circle at 15% 80%,
+      rgba(255,255,255,.035),
+      transparent 25%
+    ),
+    var(--bg);
+}
+
+.opening::before{
+  content:"";
+
+  position:absolute;
+
+  width:520px;
+  height:520px;
+
+  border-radius:50%;
+
+  border:
+    1px solid
+    rgba(255,255,255,.035);
+
+  animation:
+    pulse 8s ease-in-out infinite;
+}
+
+.opening-content{
+  position:relative;
+  z-index:2;
+
+  max-width:720px;
+}
+
+.opening-small{
+  font-size:10px;
+
+  text-transform:uppercase;
+
+  letter-spacing:5px;
+
+  color:var(--muted);
+
+  margin-bottom:25px;
+}
+
+.opening-title{
+  font-size:
+    clamp(65px,13vw,135px);
+
+  line-height:.82;
+
+  letter-spacing:-6px;
+
+  margin-bottom:35px;
+}
+
+.opening-title span{
+  color:var(--accent);
+
+  font-style:italic;
+
+  font-weight:normal;
+}
+
+.opening-subtitle{
+  max-width:540px;
+
+  margin:auto;
+
+  color:
+    rgba(255,255,255,.52);
+
+  line-height:1.8;
+
+  font-size:15px;
+}
+
+.opening-hint{
+  margin-top:40px;
+
+  font-size:10px;
+
+  letter-spacing:4px;
+
+  text-transform:uppercase;
+
+  opacity:.3;
+}
+
+.scroll-arrow{
+  position:absolute;
+
+  bottom:30px;
+  left:50%;
+
+  transform:
+    translateX(-50%);
+
+  font-size:18px;
+
+  opacity:.3;
+
+  animation:
+    bounce 2s infinite;
+}
+
+
+/* =========================
+   GENERAL
+========================= */
+
+.section{
+  padding:100px 25px;
+}
+
+.container{
+  width:min(900px,100%);
+
+  margin:auto;
+}
+
+.eyebrow{
+  font-size:10px;
+
+  letter-spacing:4px;
+
+  text-transform:uppercase;
+
+  color:var(--accent);
+
+  opacity:.75;
+
+  margin-bottom:15px;
+}
+
+.section-title{
+  font-size:
+    clamp(40px,7vw,70px);
+
+  line-height:1;
+
+  margin-bottom:22px;
+}
+
+.section-description{
+  max-width:620px;
+
+  color:
+    rgba(255,255,255,.48);
+
+  line-height:1.8;
+}
+
+
+/* =========================
+   STORY
+========================= */
+
+.story-section{
+  background:
+    #111419;
+}
+
+.story-card{
+  margin-top:45px;
+
+  padding:35px;
+
+  border:
+    1px solid var(--line);
+
+  border-radius:24px;
+
+  background:
+    rgba(255,255,255,.025);
+
+  line-height:2;
+
+  color:
+    rgba(255,255,255,.68);
+}
+
+.story-card p{
+  margin-bottom:20px;
+}
+
+.story-card p:last-child{
+  margin-bottom:0;
+}
+
+
+/* =========================
+   APPRECIATION
+========================= */
+
+.appreciation-section{
+  background:#0d0f12;
+}
+
+.appreciation-list{
+  margin-top:50px;
+
+  display:grid;
+
+  gap:14px;
+}
+
+.appreciation-item{
+  padding:24px 25px;
+
+  display:flex;
+
+  gap:20px;
+
+  align-items:flex-start;
+
+  border:
+    1px solid var(--line);
+
+  border-radius:20px;
+
+  background:
+    rgba(255,255,255,.025);
+
+  transition:.3s ease;
+}
+
+.appreciation-item:hover{
+  transform:
+    translateX(5px);
+
+  border-color:
+    rgba(174,182,191,.25);
+}
+
+.appreciation-number{
+  font-size:10px;
+
+  letter-spacing:3px;
+
+  color:var(--accent);
+
+  padding-top:4px;
+}
+
+.appreciation-text{
+  color:
+    rgba(255,255,255,.68);
+
+  line-height:1.7;
+}
+
+
+/* =========================
+   BRO CODE
+========================= */
+
+.code-section{
+  background:#111419;
+}
+
+.code-list{
+  margin-top:50px;
+
+  display:grid;
+
+  grid-template-columns:
+    repeat(2,1fr);
+
+  gap:14px;
+}
+
+.code-card{
+  padding:28px;
+
+  border:
+    1px solid var(--line);
+
+  border-radius:20px;
+
+  background:#171a1f;
+
+  transition:.3s ease;
+}
+
+.code-card:hover{
+  transform:
+    translateY(-4px);
+
+  border-color:
+    rgba(174,182,191,.25);
+}
+
+.code-number{
+  font-size:10px;
+
+  letter-spacing:3px;
+
+  color:var(--accent);
+
+  margin-bottom:15px;
+}
+
+.code-title{
+  font-size:20px;
+
+  margin-bottom:10px;
+}
+
+.code-text{
+  color:
+    rgba(255,255,255,.48);
+
+  line-height:1.7;
+
+  font-size:14px;
+}
+
+
+/* =========================
+   RANDOM MESSAGES
+========================= */
+
+.messages-section{
+  background:#0d0f12;
+}
+
+.message-grid{
+  margin-top:50px;
+
+  display:grid;
+
+  grid-template-columns:
+    repeat(2,1fr);
+
+  gap:14px;
+}
+
+.message-button{
+  min-height:120px;
+
+  padding:25px;
+
+  text-align:left;
+
+  cursor:pointer;
+
+  color:white;
+
+  background:#171a1f;
+
+  border:
+    1px solid var(--line);
+
+  border-radius:20px;
+
+  position:relative;
+
+  overflow:hidden;
+
+  transition:.3s ease;
+}
+
+.message-button:hover{
+  transform:
+    translateY(-4px);
+
+  border-color:
+    rgba(174,182,191,.25);
+}
+
+.message-button::after{
+  content:"→";
+
+  position:absolute;
+
+  right:22px;
+  top:50%;
+
+  transform:
+    translateY(-50%);
+
+  color:var(--accent);
+
+  font-size:20px;
+}
+
+.message-label{
+  font-size:10px;
+
+  letter-spacing:3px;
+
+  color:var(--accent);
+
+  margin-bottom:12px;
+}
+
+.message-title{
+  font-size:20px;
+
+  padding-right:30px;
+}
+
+
+/* =========================
+   LETTER
+========================= */
+
+.letter-section{
+  background:#111419;
+}
+
+.letter-card{
+  margin-top:50px;
+
+  padding:45px 35px;
+
+  border:
+    1px solid var(--line);
+
+  border-radius:25px;
+
+  background:
+    linear-gradient(
+      145deg,
+      #191c21,
+      #14171b
+    );
+}
+
+.letter-card p{
+  color:
+    rgba(255,255,255,.68);
+
+  line-height:2;
+
+  margin-bottom:22px;
+}
+
+.signature{
+  margin-top:40px;
+
+  padding-top:20px;
+
+  border-top:
+    1px solid var(--line);
+
+  color:var(--accent);
+
+  font-style:italic;
+}
+
+
+/* =========================
+   MUSIC
+========================= */
+
+.music-section{
+  background:#0d0f12;
+
+  text-align:center;
+}
+
+.music-player{
+  margin:50px auto 0;
+
+  width:min(500px,100%);
+
+  padding:40px 30px;
+
+  border:
+    1px solid var(--line);
+
+  border-radius:28px;
+
+  background:#171a1f;
+}
+
+.music-disc{
+  width:95px;
+  height:95px;
+
+  margin:0 auto 25px;
+
+  display:flex;
+
+  align-items:center;
+  justify-content:center;
+
+  border-radius:50%;
+
+  border:
+    1px solid
+    rgba(255,255,255,.15);
+
+  background:
+    radial-gradient(
+      circle,
+      #252a31,
+      #111419
+    );
+
+  font-size:25px;
+
+  color:var(--accent);
+}
+
+.music-disc.playing{
+  animation:
+    spin 6s linear infinite;
+}
+
+.music-title{
+  font-size:23px;
+
+  margin-bottom:8px;
+}
+
+.music-subtitle{
+  color:
+    rgba(255,255,255,.35);
+
+  font-size:11px;
+
+  letter-spacing:2px;
+
+  text-transform:uppercase;
+}
+
+.music-button{
+  margin-top:25px;
+
+  width:50px;
+  height:50px;
+
+  border-radius:50%;
+
+  border:
+    1px solid
+    rgba(255,255,255,.12);
+
+  background:
+    rgba(255,255,255,.06);
+
+  color:white;
+
+  cursor:pointer;
+
+  font-size:16px;
+}
+
+.music-progress{
+  margin-top:25px;
+
+  display:flex;
+
+  align-items:center;
+
+  gap:10px;
+
+  color:
+    rgba(255,255,255,.35);
+
+  font-size:10px;
+}
+
+.music-progress input{
+  flex:1;
+}
+
+
+/* =========================
+   FINAL
+========================= */
+
+.final-section{
+  min-height:90vh;
+
+  display:flex;
+
+  align-items:center;
+  justify-content:center;
+
+  text-align:center;
+
+  background:
+    radial-gradient(
+      circle at 50% 40%,
+      rgba(174,182,191,.09),
+      transparent 35%
+    ),
+    #0d0f12;
+}
+
+.final-text{
+  font-size:
+    clamp(38px,7vw,75px);
+
+  line-height:1.15;
+}
+
+.final-text span{
+  color:var(--accent);
+
+  font-style:italic;
+}
+
+.final-small{
+  margin-top:30px;
+
+  color:
+    rgba(255,255,255,.3);
+
+  font-size:11px;
+
+  letter-spacing:3px;
+}
+
+
+/* =========================
+   MODAL
+========================= */
+
+.modal{
+  position:fixed;
+
+  inset:0;
+
+  display:none;
+
+  align-items:center;
+  justify-content:center;
+
+  padding:20px;
+
+  background:
+    rgba(5,6,7,.93);
+
+  backdrop-filter:
+    blur(12px);
+
+  z-index:9999;
+}
+
+.modal.active{
+  display:flex;
+}
+
+.modal-box{
+  width:min(620px,100%);
+
+  max-height:88vh;
+
+  overflow-y:auto;
+
+  padding:50px 35px 35px;
+
+  position:relative;
+
+  border:
+    1px solid
+    rgba(174,182,191,.16);
+
+  border-radius:25px;
+
+  background:
+    linear-gradient(
+      145deg,
+      #1b1e23,
+      #14171b
+    );
+
+  animation:
+    modalOpen .4s ease;
+}
+
+.modal-close{
+  position:absolute;
+
+  top:18px;
+  right:18px;
+
+  width:40px;
+  height:40px;
+
+  border-radius:50%;
+
+  border:
+    1px solid var(--line);
+
+  background:
+    rgba(255,255,255,.05);
+
+  color:white;
+
+  font-size:22px;
+
+  cursor:pointer;
+}
+
+.modal-label{
+  font-size:10px;
+
+  letter-spacing:4px;
+
+  text-transform:uppercase;
+
+  color:var(--accent);
+
+  margin-bottom:15px;
+}
+
+.modal-title{
+  font-size:
+    clamp(35px,7vw,55px);
+
+  line-height:1;
+
+  margin-bottom:30px;
+}
+
+.modal-message{
+  color:
+    rgba(255,255,255,.68);
+
+  line-height:2;
+
+  font-size:15px;
+}
+
+.modal-message p{
+  margin-bottom:18px;
+}
+
+.modal-footer{
+  margin-top:30px;
+
+  padding-top:20px;
+
+  border-top:
+    1px solid var(--line);
+
+  color:
+    rgba(255,255,255,.3);
+
+  font-size:10px;
+
+  letter-spacing:2px;
+}
+
+
+/* =========================
+   FLOATING SYMBOLS
+========================= */
+
+.float{
+  position:fixed;
+
+  bottom:-30px;
+
+  pointer-events:none;
+
+  color:var(--accent);
+
+  opacity:.12;
+
+  animation:
+    floatUp 8s linear forwards;
+
+  z-index:1;
+}
+
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes pulse{
+
+  0%,100%{
+    transform:scale(.85);
+    opacity:.15;
+  }
+
+  50%{
+    transform:scale(1.1);
+    opacity:.45;
+  }
+
+}
+
+@keyframes bounce{
+
+  0%,100%{
+    transform:
+      translate(-50%,0);
+  }
+
+  50%{
+    transform:
+      translate(-50%,8px);
+  }
+
+}
+
+@keyframes spin{
+
+  from{
+    transform:rotate(0deg);
+  }
+
+  to{
+    transform:rotate(360deg);
+  }
+
+}
+
+@keyframes modalOpen{
+
+  from{
+    opacity:0;
+
+    transform:
+      translateY(25px)
+      scale(.97);
+  }
+
+  to{
+    opacity:1;
+
+    transform:
+      translateY(0)
+      scale(1);
+  }
+
+}
+
+@keyframes floatUp{
+
+  from{
+    transform:
+      translateY(0)
+      rotate(0deg);
+
+    opacity:.12;
+  }
+
+  to{
+    transform:
+      translateY(-110vh)
+      rotate(180deg);
+
+    opacity:0;
+  }
+
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:600px){
+
+  .opening{
+    padding:25px 20px;
+  }
+
+  .opening-title{
+    letter-spacing:-4px;
+  }
+
+  .opening::before{
+    width:330px;
+    height:330px;
+  }
+
+  .section{
+    padding:75px 20px;
+  }
+
+  .story-card{
+    padding:27px 23px;
+  }
+
+  .code-list,
+  .message-grid{
+    grid-template-columns:1fr;
+  }
+
+  .letter-card{
+    padding:35px 23px;
+  }
+
+  .modal-box{
+    padding:
+      45px 23px 30px;
+  }
+
+}
+
+
+/* =========================
+   RANGE INPUT
+========================= */
+
+input[type="range"]{
+  accent-color:#aeb6bf;
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     OPENING
+========================= -->
+
+<section class="opening">
+
+  <div class="opening-content">
+
+    <div class="opening-small">
+      from Arfa, to my bro
+    </div>
+
+    <h1 class="opening-title">
+
+      For<br>
+
+      <span>My Bro.</span>
+
+    </h1>
+
+    <p class="opening-subtitle">
+
+  Lu mungkin bakal ngeledek gua karena
+  bikin beginian. Tapi bodo amat.
+  Ada beberapa hal yang emang lebih enak
+  ditulis daripada diomongin langsung.
+
+</p>
+
+    <div class="opening-hint">
+      scroll to continue
+    </div>
+
+  </div>
+
+  <div class="scroll-arrow">
+    ↓
+  </div>
+
+</section>
+
+
+<!-- =========================
+     STORY
+========================= -->
+
+<section class="section story-section">
+
+  <div class="container">
+
+    <div class="eyebrow">
+      where it started
+    </div>
+
+    <h2 class="section-title">
+      Our little story.
+    </h2>
+
+    <p class="section-description">
+
+      Not some dramatic friendship story.
+      Just two idiots who somehow ended up
+      becoming good friends.
+
+    </p>
+
+    <div class="story-card">
+
+      <p>
+        At first, maybe we were just two random
+        people who happened to cross paths.
+      </p>
+
+      <p>
+        Then came the random conversations,
+        stupid jokes, late replies, unnecessary
+        arguments, and all those little moments
+        that somehow became memories.
+      </p>
+
+      <p>
+        And somewhere along the way,
+        you stopped being just another person
+        and became one of my bros.
+      </p>
+
+      <p>
+        Funny how friendship works like that.
+        You don't always notice when someone
+        becomes important.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =========================
+     APPRECIATION
+========================= -->
+
+<section class="section appreciation-section">
+
+  <div class="container">
+
+    <div class="eyebrow">
+      no homo, just respect
+    </div>
+
+    <h2 class="section-title">
+      Things I appreciate.
+    </h2>
+
+    <p class="section-description">
+
+      I probably don't say these things often,
+      so here they are.
+
+    </p>
+
+    <div
+      class="appreciation-list"
+      id="appreciationList">
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =========================
+     BRO CODE
+========================= -->
+
+<section class="section code-section">
+
+  <div class="container">
+
+    <div class="eyebrow">
+      basic rules
+    </div>
+
+    <h2 class="section-title">
+      The Bro Code.
+    </h2>
+
+    <p class="section-description">
+
+      Some rules are never written.
+      They're just understood.
+
+    </p>
+
+    <div
+      class="code-list"
+      id="codeList">
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =========================
+     RANDOM MESSAGES
+========================= -->
+
+<section class="section messages-section">
+
+  <div class="container">
+
+    <div class="eyebrow">
+      pick one
+    </div>
+
+    <h2 class="section-title">
+      Random messages.
+    </h2>
+
+    <p class="section-description">
+
+      Nothing serious. Just open one
+      whenever you feel like it.
+
+    </p>
+
+    <div
+      class="message-grid"
+      id="messageGrid">
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =========================
+     LETTER
+========================= -->
+
+<section class="section letter-section">
+
+  <div class="container">
+
+    <div class="eyebrow">
+      okay, serious part
+    </div>
+
+    <h2 class="section-title">
+      A letter for my bro.
+    </h2>
+
+    <div class="letter-card">
+
+      <div id="letterContent"></div>
+
+      <div class="signature">
+        — Arfa
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =========================
+     MUSIC
+========================= -->
+
+<section class="section music-section">
+
+  <div class="container">
+
+    <div class="eyebrow">
+      late night soundtrack
+    </div>
+
+    <h2 class="section-title">
+      One song for this.
+    </h2>
+
+    <p class="section-description"
+       style="margin:auto;">
+
+      Nothing fancy. Just let it play
+      while you read.
+
+    </p>
+
+    <div class="music-player">
+
+      <div
+        class="music-disc"
+        id="musicDisc">
+
+        ♫
+
+      </div>
+
+      <div
+        class="music-title">
+
+        Skyline
+
+      </div>
+
+      <div class="music-subtitle">
+
+        for the bro talks
+
+      </div>
+
+      <button
+        class="music-button"
+        id="musicButton">
+
+        ▶
+
+      </button>
+
+      <div class="music-progress">
+
+        <span id="currentTime">
+          0:00
+        </span>
+
+        <input
+          type="range"
+          id="musicProgress"
+          value="0"
+          min="0"
+          max="100">
+
+        <span id="duration">
+          0:00
+        </span>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =========================
+     FINAL
+========================= -->
+
+<section class="final-section">
+
+  <div class="container">
+
+    <div class="eyebrow">
+      one last thing
+    </div>
+
+    <div class="final-text">
+
+      Life changes.
+
+      <br>
+
+      <span>
+        Don't become a stranger.
+      </span>
+
+    </div>
+
+    <div class="final-small">
+
+  apapun yang terjadi, jangan jadi orang asing. 🫡
+
+</div>
+  </div>
+
+</section>
+
+
+<!-- =========================
+     MODAL
+========================= -->
+
+<div
+  class="modal"
+  id="messageModal">
+
+  <div class="modal-box">
+
+    <button
+      class="modal-close"
+      id="modalClose">
+
+      ×
+
+    </button>
+
+    <div
+      class="modal-label"
+      id="modalLabel">
+    </div>
+
+    <h2
+      class="modal-title"
+      id="modalTitle">
+    </h2>
+
+    <div
+      class="modal-message"
+      id="modalMessage">
+    </div>
+
+    <div class="modal-footer">
+
+      you already know, bro.
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<script>
+
+
+/* ==================================================
+   WEBSITE DATA
+   EDIT ISI DI SINI
+================================================== */
+
+const DATA = {
+
+  /* =========================
+     APPRECIATION
+  ========================= */
+
+  appreciation:[
+
+    "Gua mungkin jarang ngomong beginian, tapi gua beneran appreciate lu sebagai salah satu orang yang masih bertahan di circle gua.",
+
+    "Makasih udah jadi orang yang bisa diajak ngobrol apa aja. Mau bahas yang penting, yang random, atau yang sebenernya nggak penting-penting amat.",
+
+    "Makasih juga buat semua jokes receh, obrolan nggak jelas, dan momen random yang sekarang malah jadi bagian dari cerita kita.",
+
+    "Gua suka kalau kita nggak harus chat tiap hari buat tetap ngerasa deket. Hilang bentar, balik lagi, ya udah lanjut kayak nggak pernah ilang.",
+
+    "Kalau nanti kita sama-sama sibuk dan jarang ngobrol, gua harap kita nggak sampai jadi asing.",
+
+    "Intinya, gua seneng pernah kenal sama lu. Sesimpel itu."
+  ],
+
+
+  /* =========================
+     BRO CODE
+  ========================= */
+
+  code:[
+
+    {
+      title:"Tetap Jadi Diri Lu",
+      text:"Nggak usah berubah cuma gara-gara orang lain. Selama lu tau apa yang lu lakuin, jalanin aja."
+    },
+
+    {
+      title:"Kalau Ada Apa-Apa Bilang",
+      text:"Gua bukan cenayang. Kalau ada masalah, ngomong. Jangan ngilang terus berharap gua ngerti sendiri."
+    },
+
+    {
+      title:"Jangan Jadi Asing",
+      text:"Sesibuk apa pun nanti, jangan sampai kita cuma jadi orang yang saling lihat story tapi nggak pernah ngobrol."
+    },
+
+    {
+      title:"Jaga Cerita",
+      text:"Kalau udah pernah dibahas berdua, ya cukup berdua. Nggak semua hal harus jadi konsumsi orang lain."
+    },
+
+    {
+      title:"Nggak Usah Sok Kuat",
+      text:"Kalau capek ya bilang capek. Kalau butuh bantuan ya bilang. Lu nggak harus selalu keliatan baik-baik aja."
+    },
+
+    {
+      title:"Tetap Jalan",
+      text:"Hidup lagi berantakan? Ya udah, beresin pelan-pelan. Jangan berhenti cuma gara-gara satu masalah."
+    }
+
+  ],
+
+
+  /* =========================
+     RANDOM MESSAGES
+  ========================= */
+
+  messages:[
+
+    {
+      title:"Kalau lu lagi capek",
+
+      message:[
+
+        "Udah, istirahat dulu.",
+
+        "Nggak semua hal harus kelar hari ini. Lu bukan robot.",
+
+        "Kalau kepala udah penuh, jangan dipaksa.",
+
+        "Istirahat bentar, besok lanjut lagi."
+
+      ]
+    },
+
+
+    {
+      title:"Kalau lu lagi kesel",
+
+      message:[
+
+        "Gua tau kalau lu lagi kesel biasanya males ngomong.",
+
+        "Ya udah, tenangin dulu kepala lu.",
+
+        "Jangan sampai gara-gara satu orang, satu hari lu ikut rusak.",
+
+        "Nanti kalau udah adem, baru pikirin lagi."
+
+      ]
+    },
+
+
+    {
+      title:"Kalau lu lagi bingung",
+
+      message:[
+
+        "Nggak apa-apa kalau lu belum tau harus ngapain.",
+
+        "Kadang emang harus jalan dulu baru tau arahnya ke mana.",
+
+        "Nggak semua hal harus langsung punya jawaban.",
+
+        "Pelan-pelan aja. Lu bakal nemuin jalannya."
+
+      ]
+    },
+
+
+    {
+      title:"Kalau lu butuh semangat",
+
+      message:[
+
+        "Coba liat lagi seberapa jauh lu udah sampai.",
+
+        "Jangan cuma fokus sama hal yang belum lu punya.",
+
+        "Lu udah ngelewatin banyak hal sampai bisa ada di titik ini.",
+
+        "Jadi jangan nyerah sekarang. Lanjutin."
+
+      ]
+    },
+
+
+    {
+      title:"Kalau lu butuh seseorang",
+
+      message:[
+
+        "Lu nggak harus selalu ngadepin semuanya sendirian.",
+
+        "Kalau suatu saat lu butuh tempat cerita, ya cerita aja.",
+
+        "Gua nggak janji punya solusi, tapi setidaknya gua bisa dengerin.",
+
+        "Lu tau harus nyari siapa."
+
+      ]
+    },
+
+
+    {
+      title:"Kalau lu cuma iseng buka",
+
+      message:[
+
+        "Ngapain lu buka ini kalau nggak kenapa-kenapa? 😭",
+
+        "Tapi ya udah, udah terlanjur.",
+
+        "Makasih udah jadi salah satu orang yang masih ada sampai sekarang.",
+
+        "Udah. Jangan baper. Tutup lagi sana."
+
+      ]
+    }
+
+  ],
+
+
+  /* =========================
+     LETTER
+  ========================= */
+
+  letter:[
+
+    "Lu mungkin bakal ngeledek gua karena bikin beginian, dan jujur gua juga agak malu nulisnya.",
+
+    "Tapi gapapa lah. Sekali-sekali serius nggak bakal bikin gua mati.",
+
+    "Gua cuma mau bilang kalau gua seneng pernah kenal sama lu.",
+
+    "Dari yang awalnya cuma ngobrol biasa, bercanda nggak jelas, sampai akhirnya bisa saling cerita dan ngerti satu sama lain. Gua nggak pernah nyangka bakal jadi sejauh ini.",
+
+    "Banyak hal yang mungkin keliatannya sepele, tapi justru itu yang bakal gua inget. Obrolan random, jokes receh, cerita nggak penting, sampai momen-momen pas salah satu dari kita lagi nggak baik-baik aja.",
+
+    "Dan gua appreciate semuanya.",
+
+    "Gua nggak tau nanti kita bakal tetap sedeket sekarang atau hidup bakal bawa kita ke jalan masing-masing.",
+
+    "Mungkin nanti kita sama-sama sibuk. Punya circle baru. Jarang ngobrol. Atau bahkan cuma sesekali saling lihat story.",
+
+    "Tapi gua harap satu hal, jangan sampai kita bener-bener jadi asing.",
+
+    "Kalau suatu hari nanti kita buka chat lama dan liat semua hal random yang pernah kita omongin, gua harap kita bisa ketawa sambil bilang, 'anjir, dulu kita pernah seseru itu.'",
+
+    "Jadi kalau hidup lagi berat, jangan terlalu keras sama diri lu sendiri.",
+
+    "Kalau gagal, coba lagi. Kalau capek, istirahat. Kalau bingung, pelan-pelan cari jalan.",
+
+    "Dan kalau suatu hari lu ngerasa sendirian, inget aja kalau pernah ada satu orang bernama Arfa yang nganggep lu sebagai salah satu bro terbaiknya.",
+
+    "Nggak ada pesan sok bijak di akhir.",
+
+    "Cuma satu: tetap jadi diri lu, tetap jalan, dan jangan jadi orang asing."
+
+  ]
+
+};
+
+
+/* ==================================================
+   APPRECIATION
+================================================== */
+
+const appreciationList =
+  document.getElementById(
+    "appreciationList"
+  );
+
+
+DATA.appreciation.forEach(
+  (text,index)=>{
+
+    const item =
+      document.createElement("div");
+
+    item.className =
+      "appreciation-item";
+
+    item.innerHTML = `
+
+      <div class="appreciation-number">
+
+        ${String(index + 1).padStart(2,"0")}
+
+      </div>
+
+      <div class="appreciation-text">
+
+        ${text}
+
+      </div>
+
+    `;
+
+    appreciationList.appendChild(item);
+
+  }
+);
+
+
+/* ==================================================
+   BRO CODE
+================================================== */
+
+const codeList =
+  document.getElementById(
+    "codeList"
+  );
+
+
+DATA.code.forEach(
+  (item,index)=>{
+
+    const card =
+      document.createElement("div");
+
+    card.className =
+      "code-card";
+
+    card.innerHTML = `
+
+      <div class="code-number">
+
+        ${String(index + 1).padStart(2,"0")}
+
+      </div>
+
+      <div class="code-title">
+
+        ${item.title}
+
+      </div>
+
+      <div class="code-text">
+
+        ${item.text}
+
+      </div>
+
+    `;
+
+    codeList.appendChild(card);
+
+  }
+);
+
+
+/* ==================================================
+   RANDOM MESSAGES
+================================================== */
+
+const messageGrid =
+  document.getElementById(
+    "messageGrid"
+  );
+
+
+DATA.messages.forEach(
+  (item,index)=>{
+
+    const button =
+      document.createElement("button");
+
+    button.className =
+      "message-button";
+
+    button.innerHTML = `
+
+      <div class="message-label">
+
+        ${String(index + 1).padStart(2,"0")}
+
+      </div>
+
+      <div class="message-title">
+
+        ${item.title}
+
+      </div>
+
+    `;
+
+    button.addEventListener(
+      "click",
+      ()=>{
+
+        openMessage(item);
+
+      }
+    );
+
+    messageGrid.appendChild(button);
+
+  }
+);
+
+
+/* ==================================================
+   MODAL
+================================================== */
+
+const modal =
+  document.getElementById(
+    "messageModal"
+  );
+
+const modalClose =
+  document.getElementById(
+    "modalClose"
+  );
+
+const modalLabel =
+  document.getElementById(
+    "modalLabel"
+  );
+
+const modalTitle =
+  document.getElementById(
+    "modalTitle"
+  );
+
+const modalMessage =
+  document.getElementById(
+    "modalMessage"
+  );
+
+
+function openMessage(item){
+
+  modalLabel.textContent =
+    "a message for you";
+
+  modalTitle.textContent =
+    item.title;
+
+  modalMessage.innerHTML =
+    "";
+
+  item.message.forEach(
+    text=>{
+
+      const p =
+        document.createElement("p");
+
+      p.textContent =
+        text;
+
+      modalMessage.appendChild(p);
+
+    }
+  );
+
+  modal.classList.add(
+    "active"
+  );
+
+  document.body.style.overflow =
+    "hidden";
+
+}
+
+
+function closeMessage(){
+
+  modal.classList.remove(
+    "active"
+  );
+
+  document.body.style.overflow =
+    "";
+
+}
+
+
+modalClose.addEventListener(
+  "click",
+  closeMessage
+);
+
+
+modal.addEventListener(
+  "click",
+  e=>{
+
+    if(e.target === modal){
+
+      closeMessage();
+
+    }
+
+  }
+);
+
+
+document.addEventListener(
+  "keydown",
+  e=>{
+
+    if(e.key === "Escape"){
+
+      closeMessage();
+
+    }
+
+  }
+);
+
+
+/* ==================================================
+   LETTER
+================================================== */
+
+const letterContent =
+  document.getElementById(
+    "letterContent"
+  );
+
+
+DATA.letter.forEach(
+  text=>{
+
+    const p =
+      document.createElement("p");
+
+    p.textContent =
+      text;
+
+    letterContent.appendChild(p);
+
+  }
+);
+
+
+/* ==================================================
+   MUSIC
+================================================== */
+
+const audio =
+  new Audio(
+    "assets/music/skyline.mp3"
+  );
+
+audio.loop =
+  true;
+
+audio.volume =
+  0.35;
+
+
+const musicButton =
+  document.getElementById(
+    "musicButton"
+  );
+
+const musicDisc =
+  document.getElementById(
+    "musicDisc"
+  );
+
+const musicProgress =
+  document.getElementById(
+    "musicProgress"
+  );
+
+const currentTime =
+  document.getElementById(
+    "currentTime"
+  );
+
+const duration =
+  document.getElementById(
+    "duration"
+  );
+
+
+function formatTime(seconds){
+
+  if(!isFinite(seconds)){
+
+    return "0:00";
+
+  }
+
+  const minutes =
+    Math.floor(
+      seconds / 60
+    );
+
+  const secs =
+    Math.floor(
+      seconds % 60
+    )
+    .toString()
+    .padStart(2,"0");
+
+  return `${minutes}:${secs}`;
+
+}
+
+
+musicButton.addEventListener(
+  "click",
+  ()=>{
+
+    if(audio.paused){
+
+      audio.play();
+
+      musicButton.textContent =
+        "❚❚";
+
+      musicDisc.classList.add(
+        "playing"
+      );
+
+    }else{
+
+      audio.pause();
+
+      musicButton.textContent =
+        "▶";
+
+      musicDisc.classList.remove(
+        "playing"
+      );
+
+    }
+
+  }
+);
+
+
+audio.addEventListener(
+  "loadedmetadata",
+  ()=>{
+
+    duration.textContent =
+      formatTime(
+        audio.duration
+      );
+
+  }
+);
+
+
+audio.addEventListener(
+  "timeupdate",
+  ()=>{
+
+    currentTime.textContent =
+      formatTime(
+        audio.currentTime
+      );
+
+    if(audio.duration){
+
+      musicProgress.value =
+        (
+          audio.currentTime /
+          audio.duration
+        ) * 100;
+
+    }
+
+  }
+);
+
+
+musicProgress.addEventListener(
+  "input",
+  ()=>{
+
+    if(audio.duration){
+
+      audio.currentTime =
+        (
+          musicProgress.value / 100
+        ) *
+        audio.duration;
+
+    }
+
+  }
+);
+
+
+/* ==================================================
+   START MUSIC AFTER FIRST CLICK
+================================================== */
+
+document.addEventListener(
+  "click",
+  function startMusic(){
+
+    audio.play()
+      .then(()=>{
+
+        musicButton.textContent =
+          "❚❚";
+
+        musicDisc.classList.add(
+          "playing"
+        );
+
+      })
+      .catch(()=>{});
+
+    document.removeEventListener(
+      "click",
+      startMusic
+    );
+
+  },
+  { once:true }
+);
+
+
+/* ==================================================
+   FLOATING SYMBOLS
+================================================== */
+
+function createFloat(){
+
+  const symbol =
+    document.createElement(
+      "div"
+    );
+
+  symbol.className =
+    "float";
+
+  const symbols =
+    ["✦","·","＋","⋆"];
+
+  symbol.textContent =
+    symbols[
+      Math.floor(
+        Math.random() *
+        symbols.length
+      )
+    ];
+
+  symbol.style.left =
+    Math.random() * 100 + "vw";
+
+  symbol.style.fontSize =
+    (10 + Math.random() * 12)
+    + "px";
+
+  document.body.appendChild(
+    symbol
+  );
+
+  setTimeout(
+    ()=>{
+
+      symbol.remove();
+
+    },
+    8000
+  );
+
+}
+
+
+setInterval(
+  createFloat,
+  1700
+);
+
+
+</script>
+
+</body>
+
+</html>
